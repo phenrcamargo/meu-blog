@@ -77,38 +77,50 @@ const latestPosts = await getLatestPost();
 
 <style>
   .hero {
-    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 3.4rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 92% 5%, rgba(115, 245, 173, 0.12), transparent 36%),
+      linear-gradient(145deg, #111d18, #0b1210 78%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
   }
 
   .hero h1 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(2rem, 5vw, 2.8rem);
-    line-height: 1.2;
-    color: var(--ink);
-    margin: 0 0 0.6em;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    line-height: 1.03;
+    letter-spacing: -0.06em;
+    color: var(--text);
+    max-width: 760px;
+    margin: 0 0 0.35em;
   }
 
   .lede {
     font-family: var(--font-body);
-    color: var(--ink-soft);
-    font-size: 1.1rem;
-    line-height: 1.7;
-    max-width: 55ch;
-    margin: 0 0 1.6em;
+    color: #b5c4bc;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 60ch;
+    margin: 0 0 1.8em;
   }
 
   .hero-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .button {
     display: inline-block;
 
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
+    color: var(--bg);
 
     font-size: 0.9rem;
     font-weight: 500;
@@ -116,63 +128,77 @@ const latestPosts = await getLatestPost();
 
     padding: 10px 18px;
     border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
 
     transition: background 180ms ease;
   }
 
   .button:hover {
-    background: var(--accent);
+    background: #b0ffcd;
+    transform: translateY(-2px);
   }
 
   .button-outline {
     background: transparent;
-    color: var(--ink);
+    color: var(--text);
     border: 1px solid var(--line);
+    background: rgba(8, 14, 11, 0.45);
   }
 
   .button-outline:hover {
     background: var(--surface);
     border-color: var(--accent);
     color: var(--accent);
+    background: var(--surface);
   }
 
   .hero-links > a:not(.button) {
-    color: var(--muted);
+    color: var(--accent);
     text-decoration: none;
-    font-size: 0.9rem;
+    font: 0.76rem var(--font-mono);
+    padding: 10px 8px;
   }
 
   .hero-links > a:not(.button):hover {
-    color: var(--ink);
+    color: var(--text);
   }
 
   /* Reaproveita o mesmo espaçamento entre entradas usado no /blog */
   .recent article {
-    margin-top: 2rem;
+    margin-top: 1rem;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(120deg, rgba(17, 27, 21, 0.9), rgba(13, 20, 16, 0.75));
   }
 
   .recent article + article {
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
+    margin-top: 0.9rem;
   }
 
   .recent h2 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.3rem;
-    color: var(--ink);
-    margin: 0 0 0.4em;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    margin: 0 0 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
 
   .recent h3 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.25rem;
-    margin: 0 0 0.3em;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    margin: 0 0 0.45em;
   }
 
   .recent h3 a {
-    color: var(--ink);
+    color: var(--text);
     text-decoration: none;
   }
 
@@ -181,13 +207,38 @@ const latestPosts = await getLatestPost();
   }
 
   .recent p {
-    color: var(--ink-soft);
-    margin: 0 0 0.8em;
+    color: var(--muted);
+    margin: 0 0 0.5em;
+    line-height: 1.65;
   }
 
   .empty {
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .recent {
+    position: relative;
+  }
+
+  .recent > h2 {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font: 600 1.55rem var(--font-display);
+    letter-spacing: -0.04em;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 3rem 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero-links { align-items: stretch; }
+    .hero-links .button { text-align: center; }
+    .hero-links > a:not(.button) { padding: 0.7rem 0.4rem; }
+    .recent article { padding: 1.1rem; }
   }
 </style>

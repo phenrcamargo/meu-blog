@@ -1,175 +1,330 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const experience = [
+  {
+    period: "mar. 2026 — out. 2026",
+    role: "Desenvolvedor de Software Pleno",
+    company: "VR Software · Limeira, SP",
+    summary:
+      "Evolução de uma plataforma de gestão para supermercados, do backend às interfaces web e mobile.",
+    highlights: [
+      "Implementei idempotência na coleta de mercadorias via aplicativo, eliminando registros duplicados.",
+      "Participei da decomposição de um monólito em sete microsserviços com releases independentes, APIs HTTP, PostgreSQL por serviço, Kubernetes e Kong.",
+      "Projetei alertas extensíveis com Strategy, processamento horário, notificações push e dashboard Flutter.",
+      "Integrei o backend on-premise ao HashiCorp Vault para obter com segurança a chave privada do Firebase.",
+    ],
+    stack: "Java · Spring Boot · React · Flutter · PostgreSQL · RabbitMQ · Kubernetes",
+  },
+  {
+    period: "abr. 2024 — mar. 2026",
+    role: "Desenvolvedor de Software Júnior",
+    company: "VR Software · Limeira, SP",
+    summary:
+      "Desenvolvimento de ERP e aplicativos usados em operações de mais de 3.000 supermercados.",
+    highlights: [
+      "Criei um gerenciador transacional JDBC com rollback automático para um sistema Java legado.",
+      "Desenvolvi APIs com Spring Boot e integrações com RabbitMQ, PostgreSQL, MongoDB e Redis.",
+      "Atuei em aplicações com React, NestJS e AngularJS, além de Docker e pipelines de CI/CD.",
+    ],
+    stack: "Java · Spring Boot · Flutter · React · NestJS · PostgreSQL · MongoDB",
+  },
+  {
+    period: "set. 2022 — abr. 2024",
+    role: "Analista de Teste / QA",
+    company: "VR Software · Limeira, SP",
+    summary:
+      "Qualidade de produtos web e mobile, conectando requisitos, validação e investigação de falhas.",
+    highlights: [
+      "Planejei e executei testes funcionais, de integração e regressão.",
+      "Automatizei cenários de interface mobile com Appium e validei APIs com Postman.",
+      "Colaborei com desenvolvimento na homologação de funcionalidades e análise de bugs.",
+    ],
+    stack: "Appium · Postman · Jira · Testes web e mobile",
+  },
+  {
+    period: "set. 2021 — set. 2022",
+    role: "Técnico de Suporte em TI",
+    company: "VR Software · Limeira, SP",
+    summary:
+      "Suporte à operação e administração de ambientes e bancos de dados PostgreSQL.",
+    highlights: [
+      "Analisei planos de execução, índices, VACUUM e REINDEX, reduzindo em até 99% o tempo de consultas específicas.",
+      "Migrei bancos, padronizei ambientes web com Docker e implementei monitoramento com pgBadger.",
+    ],
+    stack: "PostgreSQL · Docker · pgBadger · Suporte e operação",
+  },
+  {
+    period: "mar. 2016 — set. 2021",
+    role: "Técnico de Suporte de Informática",
+    company: "Grupo Germânica · Limeira, SP",
+    summary:
+      "Base em infraestrutura e atendimento técnico para equipes e clientes internos.",
+    highlights: [
+      "Mantive computadores, telefonia VoIP, Wi-Fi corporativo e impressoras.",
+      "Montei infraestrutura de rede e cuidei do ciclo de compra e controle dos equipamentos de TI.",
+    ],
+    stack: "Suporte · Redes · Infraestrutura de TI",
+  },
+];
+
+const milestones = [
+  {
+    year: "2026 — atual",
+    title: "Pós-graduação em Arquitetura de Software, Ciência de Dados e Cybersecurity",
+    detail: "Dupla certificação PUC-Campinas / PUCPR · em andamento",
+  },
+  {
+    year: "2022 — 2024",
+    title: "Análise e Desenvolvimento de Sistemas",
+    detail: "UniAmérica · graduação concluída",
+  },
+  {
+    year: "2026 — 2027",
+    title: "Formação contínua",
+    detail: "Full Cycle 4.0 e AI Driven Development · Formação Dev",
+  },
+];
+
+const skills = [
+  { label: "Backend", items: "Java · Spring Boot · Node.js · NestJS · APIs REST" },
+  { label: "Web & mobile", items: "React · Flutter · Dart · TypeScript · JavaScript" },
+  { label: "Dados & mensageria", items: "PostgreSQL · MongoDB · Redis · RabbitMQ · Kafka" },
+  { label: "Entrega & operação", items: "Docker · Kubernetes · Jenkins · GitHub Actions · Vault" },
+];
 ---
 
 <BaseLayout
-  title="Sobre — Pedro Camargo"
-  description="Pedro Henrique Camargo é desenvolvedor de software com experiência em Java, Spring, Flutter e React, interessado em arquitetura, qualidade e decisões técnicas conscientes."
+  title="Sobre — Pedro Henrique Camargo"
+  description="Trajetória, experiências e projetos de Pedro Henrique Camargo, desenvolvedor full-stack com foco em Java, Spring Boot, React e Flutter."
 >
-  <article>
-    <p class="log-stamp">// sobre mim</p>
-
-    <h1>Pedro Henrique Camargo</h1>
-
-    <div class="prose">
-      <p>
-        Sou desenvolvedor de software pleno, com cerca de dez anos de
-        experiência em tecnologia da informação e quatro anos dedicados ao
-        desenvolvimento. Trabalho principalmente com Java e Spring no backend,
-        Dart e Flutter em aplicações mobile, e React em interfaces web. Também
-        tenho experiência com TypeScript, Node.js e sistemas legados.
-      </p>
-
-      <p>
-        Minha trajetória passou por suporte, infraestrutura, qualidade de
-        software e desenvolvimento. Essa combinação me ajuda a olhar além da
-        implementação: procuro entender o problema, os requisitos e as
-        restrições operacionais antes de escolher uma solução. Gosto de analisar
-        os trade-offs entre simplicidade, desempenho, consistência, segurança e
-        facilidade de evolução, considerando o que faz sentido para o produto e
-        para a equipe que manterá o sistema.
-      </p>
-
-      <h2>Experiência aplicada</h2>
-
-      <p>
-        No desenvolvimento de produtos backend e mobile, já projetei um módulo
-        de alertas reativos em Java e Spring Boot usando o padrão Strategy. A
-        estrutura permitiu adicionar regras sem alterar as existentes. Também
-        implementei processamento periódico das regras, envio de notificações
-        push e um dashboard Flutter para acompanhar os alertas por criticidade.
-      </p>
-
-      <p>
-        Em uma integração entre aplicativo e backend, implementei idempotência
-        com uma tabela de rastreamento para impedir registros duplicados na
-        coleta de dados. Em outra frente, integrei um serviço on-premise ao
-        HashiCorp Vault para obter com segurança a chave privada do Firebase.
-        São exemplos de problemas em que confiabilidade e segurança precisam
-        fazer parte do desenho, e não ser acrescentadas no fim.
-      </p>
-
-      <p>
-        Também participei da decomposição de uma aplicação pequena em
-        JavaScript, que começou como um monólito modular com módulos bem
-        definidos. Como a maior parte das mudanças acontecia nos módulos de
-        transações e troco, cada alteração exigia uma release da aplicação
-        inteira. Separamos o sistema em sete microsserviços para permitir
-        releases independentes e publicar com mais frequência apenas os serviços
-        que evoluíam mais. Entre eles havia serviços de usuários, cadastro e
-        consulta de lojas e supermercados, transações, troco e autenticação.
-      </p>
-
-      <p>
-        A separação também exigiu definir interfaces HTTP entre serviços, que
-        antes se comunicavam por chamadas diretas dentro do monólito. Cada
-        serviço passou a ter seu próprio banco PostgreSQL e rodava em containers
-        no Kubernetes da Oracle. Usávamos Kong como API Gateway para rotear as
-        requisições. Para esse sistema simples, a comunicação entre serviços era
-        síncrona via HTTP e não havia mensageria. A decisão trouxe autonomia
-        para releases, junto com novos limites de comunicação e operação que
-        precisavam ser considerados.
-      </p>
-
-      <p>
-        Minha experiência anterior com QA também influencia como desenvolvo:
-        planejo cenários, investigo falhas e valorizo testes automatizados.
-        Escrevo testes unitários e de integração com JUnit, Jest e Flutter Test,
-        além de trabalhar com Docker e pipelines de CI/CD. Em projetos com
-        PostgreSQL, já analisei planos de execução e índices para reduzir em até
-        99% o tempo de consultas específicas.
-      </p>
-
-      <h2>Ferramentas e tecnologias</h2>
-
-      <ul>
-        <li><strong>Backend:</strong> Java, Spring Boot, Node.js e NestJS.</li>
-        <li><strong>Frontend e mobile:</strong> React, Flutter e Dart.</li>
-        <li>
-          <strong>Dados e integração:</strong> PostgreSQL, MongoDB, Redis, RabbitMQ
-          e APIs REST.
-        </li>
-        <li>
-          <strong>Entrega e operação:</strong> Docker, Linux, Jenkins e GitHub Actions.
-        </li>
-      </ul>
-
-      <h2>Curiosidade e aprendizado contínuo</h2>
-
-      <p>
-        Tenho curiosidade por como sistemas funcionam de ponta a ponta: da
-        experiência na interface às decisões de arquitetura, dados e operação.
-        Estudo documentação oficial, leio, faço cursos e experimento ideias em
-        projetos práticos. Atualmente, estou aprofundando conhecimentos em
-        arquitetura de software, ciência de dados, segurança e desenvolvimento
-        orientado a especificações (SDD), inclusive no uso criterioso de IA ao
-        longo do ciclo de desenvolvimento.
-      </p>
-
-      <p>Alguns livros e cursos que fazem parte dos meus estudos:</p>
-
-      <ul>
-        <li>Aprenda Domain Driven Design — Vlad Khononov</li>
-        <li>Clean Code e Clean Architecture — Robert C. Martin</li>
-        <li>
-          Fundamentos da Arquitetura de Software — Mark Richards e Neal Ford
-        </li>
-      </ul>
-
-      <p>Alguns cursos que tenho feito recentemente:</p>
-      <ul>
-        <li>Full Cycle 4.0</li>
-        <li>AI Driven Development — Formação Dev</li>
-        <li>
-          Pós-graduação em Arquitetura de Software, Ciência de Dados e
-          Cybersecurity — PUC Campinas
-        </li>
-      </ul>
-
-      <p>
-        Também acompanho profissionais que compartilham experiências e
-        discussões técnicas:
-      </p>
-
-      <ul>
-        <li>
-          <a
-            href="https://www.youtube.com/@GutoGalego"
-            target="_blank"
-            rel="noopener noreferrer">Augusto Galego</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://www.youtube.com/@LucasMontano"
-            target="_blank"
-            rel="noopener noreferrer">Lucas Montano</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://www.youtube.com/@RenatoAugustoTech"
-            target="_blank"
-            rel="noopener noreferrer">Renato Augusto</a
-          >
-        </li>
-      </ul>
-
-      <blockquote>
-        "A única maneira de ir rápido é ir bem." - Robert C. Martin
-      </blockquote>
-
-      <h2>Contato</h2>
-
-      <p>
-        Estou aberto a conversas sobre desenvolvimento de software e novas
-        oportunidades. Você pode falar comigo pelo &nbsp
-        <a
-          href="https://www.linkedin.com/in/pedro-henrique-camargo-654412165/"
-          target="_blank"
-          rel="noopener noreferrer">LinkedIn</a
-        >.
-      </p>
+  <section class="about-hero">
+    <p class="log-stamp">~/sobre <span>--perfil</span></p>
+    <p class="eyebrow">PEDRO HENRIQUE CAMARGO <span>·</span> LIMEIRA, SP</p>
+    <h1>Construindo software com visão de ponta a ponta.</h1>
+    <p class="intro">
+      Desenvolvedor full-stack com trajetória em suporte, infraestrutura, QA e
+      desenvolvimento. Gosto de entender o problema e a operação antes de
+      escolher como resolvê-lo — com atenção a confiabilidade, manutenção e
+      evolução do produto.
+    </p>
+    <div class="hero-meta">
+      <span><i></i> Java · Spring Boot · React · Flutter</span>
+      <a href="https://www.linkedin.com/in/pedro-henrique-camargo-654412165/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
-  </article>
+  </section>
+
+  <section class="section-block" aria-labelledby="trajetoria-title">
+    <div class="section-heading">
+      <div>
+        <p class="log-stamp">01 / trajetória</p>
+        <h2 id="trajetoria-title">Experiência profissional</h2>
+      </div>
+      <span class="section-note">2016 — 2026</span>
+    </div>
+
+    <div class="timeline">
+      {experience.map((job, index) => (
+        <article class="timeline-entry">
+          <div class="timeline-rail" aria-hidden="true">
+            <span class:list={["timeline-dot", { current: index === 0}]}></span>
+          </div>
+          <div class="job-card">
+            <div class="job-topline">
+              <span class="period">{job.period}</span>
+              {index === 0 && <span class="current-label">experiência mais recente</span>}
+            </div>
+            <h3>{job.role}</h3>
+            <p class="company">{job.company}</p>
+            <p class="job-summary">{job.summary}</p>
+            <ul>
+              {job.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="stack"><span>stack</span> {job.stack}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block impact" aria-labelledby="impact-title">
+    <div class="section-heading">
+      <div>
+        <p class="log-stamp">02 / impacto</p>
+        <h2 id="impact-title">Resultados em produção</h2>
+      </div>
+      <span class="section-note">sinais de impacto</span>
+    </div>
+    <div class="impact-grid">
+      <article class="impact-card">
+        <strong>7</strong>
+        <h3>microsserviços</h3>
+        <p>Decomposição gradual para permitir releases independentes e direcionadas.</p>
+      </article>
+      <article class="impact-card">
+        <strong>−99%</strong>
+        <h3>tempo de consulta</h3>
+        <p>Melhoria em consultas específicas com análise de planos e indexação PostgreSQL.</p>
+      </article>
+      <article class="impact-card">
+        <strong>3.000+</strong>
+        <h3>supermercados</h3>
+        <p>ERP e aplicativos apoiando rotinas de estoque, faturamento e vendas.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block lower-grid">
+    <div aria-labelledby="formacao-title">
+      <p class="log-stamp">03 / aprendizado</p>
+      <h2 id="formacao-title">Formação & estudos</h2>
+      <div class="education-list">
+        {milestones.map((item) => (
+          <article class="education-item">
+            <span>{item.year}</span>
+            <div><h3>{item.title}</h3><p>{item.detail}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div aria-labelledby="stack-title">
+      <p class="log-stamp">04 / toolkit</p>
+      <h2 id="stack-title">Ferramentas do dia a dia</h2>
+      <dl class="skills-list">
+        {skills.map((skill) => (
+          <div><dt>{skill.label}</dt><dd>{skill.items}</dd></div>
+        ))}
+      </dl>
+      <p class="language-note"><span>idiomas</span> Português nativo · Inglês intermediário (B1)</p>
+    </div>
+  </section>
+
+  <section class="contact-panel">
+    <div>
+      <p class="log-stamp">// conexão aberta</p>
+      <h2>Vamos conversar?</h2>
+      <p>Estou aberto a conversas sobre software, arquitetura e novos desafios.</p>
+    </div>
+    <a href="https://www.linkedin.com/in/pedro-henrique-camargo-654412165/" target="_blank" rel="noopener noreferrer">Encontrar no LinkedIn <span>↗</span></a>
+  </section>
 </BaseLayout>
+
+<style>
+  .about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.6rem, 5vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 90% 5%, rgba(74, 232, 176, 0.13), transparent 35%),
+      linear-gradient(145deg, #111d18, #0b1210 75%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+  }
+
+  .about-hero::after {
+    content: "{ }";
+    position: absolute;
+    right: clamp(1.4rem, 7vw, 5.4rem);
+    top: 50%;
+    transform: translateY(-45%);
+    color: rgba(111, 255, 179, 0.07);
+    font: 600 clamp(8rem, 24vw, 18rem)/1 var(--font-mono);
+    pointer-events: none;
+  }
+
+  .about-hero > * { position: relative; z-index: 1; }
+  .about-hero .log-stamp { margin-bottom: 2.8rem; }
+  .about-hero .log-stamp span { color: var(--muted); }
+  .eyebrow, .section-note { color: var(--muted); font: 500 0.7rem/1.5 var(--font-mono); letter-spacing: 0.1em; }
+  .eyebrow { margin: 0 0 1rem; }
+  .eyebrow span { color: var(--accent); }
+
+  .about-hero h1 {
+    max-width: 740px;
+    margin: 0;
+    color: var(--text);
+    font: 600 clamp(2.5rem, 7vw, 5.3rem)/1.02 var(--font-display);
+    letter-spacing: -0.06em;
+  }
+
+  .intro { max-width: 650px; margin: 1.4rem 0 1.8rem; color: #b5c4bc; font-size: clamp(1rem, 2vw, 1.12rem); line-height: 1.75; }
+  .hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.6rem; font: 0.76rem var(--font-mono); color: #cad8cf; }
+  .hero-meta i { display: inline-block; width: 7px; height: 7px; margin-right: 0.45rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .hero-meta a { color: var(--accent); text-decoration: none; }
+
+  .section-block { margin-top: clamp(4rem, 8vw, 6.5rem); }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.6rem; }
+  .section-heading .log-stamp, .lower-grid .log-stamp { margin-bottom: 0.55rem; }
+  .section-heading h2, .lower-grid h2 { margin: 0; color: var(--text); font: 600 clamp(1.6rem, 4vw, 2.15rem)/1.15 var(--font-display); letter-spacing: -0.04em; }
+  .section-note { margin-bottom: 0.25rem; white-space: nowrap; letter-spacing: 0.03em; }
+
+  .timeline-entry { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 1rem; }
+  .timeline-rail { position: relative; display: flex; justify-content: center; }
+  .timeline-rail::after { content: ""; position: absolute; top: 14px; bottom: -1px; width: 1px; background: linear-gradient(var(--line-bright), rgba(42, 62, 52, 0.28)); }
+  .timeline-entry:last-child .timeline-rail::after { display: none; }
+  .timeline-dot { z-index: 1; width: 9px; height: 9px; margin-top: 1.5rem; border: 2px solid var(--accent-dim); border-radius: 50%; background: var(--bg); }
+  .timeline-dot.current { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 15px rgba(111, 255, 179, 0.55); }
+
+  .job-card { margin-bottom: 1rem; padding: clamp(1.1rem, 3vw, 1.65rem); border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(135deg, rgba(18, 30, 24, 0.94), rgba(14, 22, 19, 0.84)); }
+  .job-topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .period, .current-label { font: 0.72rem var(--font-mono); }
+  .period { color: var(--accent); }
+  .current-label { color: var(--muted); }
+  .job-card h3 { margin: 0.55rem 0 0.15rem; color: var(--text); font-size: 1.2rem; }
+  .company { margin: 0; color: var(--muted); font-size: 0.87rem; }
+  .job-summary { margin: 1rem 0 0.5rem; color: #c0ccc5; line-height: 1.65; }
+  .job-card ul { margin: 0.8rem 0 1rem; padding-left: 1.1rem; color: #aab9b0; font-size: 0.92rem; line-height: 1.65; }
+  .job-card li { margin: 0.35rem 0; padding-left: 0.2rem; }
+  .job-card li::marker { color: var(--accent); }
+  .stack { margin: 0; padding-top: 0.8rem; border-top: 1px solid rgba(59, 82, 68, 0.55); color: var(--muted); font: 0.7rem/1.6 var(--font-mono); }
+  .stack span { margin-right: 0.5rem; color: #d5e5dc; }
+
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .impact-card { min-height: 180px; padding: 1.25rem; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+  .impact-card strong { color: var(--accent); font: 600 clamp(2rem, 5vw, 3rem)/1 var(--font-mono); letter-spacing: -0.08em; }
+  .impact-card h3 { margin: 0.75rem 0 0.35rem; color: var(--text); font-size: 1rem; }
+  .impact-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+
+  .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 4.5rem); }
+  .lower-grid h2 { margin-bottom: 1.3rem; font-size: 1.6rem; }
+  .education-list { border-top: 1px solid var(--line); }
+  .education-item { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0.7rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .education-item > span { color: var(--accent); font: 0.68rem/1.5 var(--font-mono); }
+  .education-item h3 { margin: 0; color: var(--text); font-size: 0.91rem; line-height: 1.45; }
+  .education-item p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+  .skills-list { margin: 0; border-top: 1px solid var(--line); }
+  .skills-list > div { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .skills-list dt, .language-note span { margin-bottom: 0.3rem; color: var(--accent); font: 0.68rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+  .skills-list dd { margin: 0; color: #b9c6be; font-size: 0.84rem; line-height: 1.55; }
+  .language-note { color: var(--muted); font-size: 0.79rem; line-height: 1.6; }
+  .language-note span { display: block; }
+
+  .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 5rem; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid rgba(111, 255, 179, 0.3); border-radius: 15px; background: linear-gradient(110deg, rgba(26, 53, 39, 0.85), rgba(15, 27, 21, 0.9)); }
+  .contact-panel .log-stamp { margin-bottom: 0.6rem; }
+  .contact-panel h2 { margin: 0; color: var(--text); font: 600 1.65rem var(--font-display); }
+  .contact-panel p:not(.log-stamp) { margin: 0.4rem 0 0; color: #b5c4bc; font-size: 0.9rem; }
+  .contact-panel > a { flex: 0 0 auto; padding: 0.85rem 1rem; border: 1px solid var(--accent); border-radius: 7px; color: var(--accent); font: 0.76rem var(--font-mono); text-decoration: none; transition: background 160ms ease, color 160ms ease; }
+  .contact-panel > a:hover { background: var(--accent); color: var(--bg); }
+  .contact-panel > a span { margin-left: 0.4rem; }
+
+  @media (max-width: 700px) {
+    .about-hero::after { right: -1rem; top: auto; bottom: -1rem; transform: none; font-size: 8rem; }
+    .section-heading { align-items: start; }
+    .section-note { padding-top: 1rem; font-size: 0.62rem; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .impact-card { min-height: 0; }
+    .lower-grid { grid-template-columns: 1fr; }
+    .contact-panel { align-items: start; flex-direction: column; }
+  }
+
+  @media (max-width: 450px) {
+    .timeline-entry { grid-template-columns: 14px minmax(0, 1fr); gap: 0.6rem; }
+    .section-heading { flex-direction: column; gap: 0.4rem; }
+    .section-note { padding-top: 0; }
+    .education-item { grid-template-columns: 78px minmax(0, 1fr); }
+    .hero-meta { align-items: start; flex-direction: column; gap: 0.65rem; }
+  }
+</style>
